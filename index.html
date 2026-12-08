@@ -165,6 +165,15 @@
       .fb.good { background: var(--ok-soft); border: 1px solid var(--ok); }
       .fb ul { margin: .4rem 0 0; padding-left: 1.2rem; }
       .fb li { margin: .25rem 0; }
+      .hint-box { background: var(--amber-soft); border: 1px solid var(--amber); border-radius: 10px; padding: .7rem .9rem; margin-top: .7rem; }
+      .hint-box h4 { margin: 0 0 .35rem; font-size: .92rem; color: var(--amber-ink); }
+      .hint-box ul { margin: 0; padding-left: 1.2rem; }
+      .hint-box li { margin: .2rem 0; }
+      .retry-reminder { background: var(--teal-wash); border: 1px solid var(--teal); border-radius: 10px; padding: .7rem .9rem; margin-top: .7rem; font-weight: 700; }
+      .selfcheck { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; padding: .7rem .9rem; margin-top: .7rem; }
+      .selfcheck h4 { margin: 0 0 .35rem; font-size: .92rem; color: var(--teal-deep); }
+      .selfcheck ul { margin: 0; padding-left: 1.2rem; }
+      .selfcheck li { margin: .2rem 0; }
 
       /* ---------- HĐ4 cloze ---------- */
       .passage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
@@ -344,7 +353,7 @@
           <h2>Điền số liệu còn thiếu</h2>
           <div class="lo-tags"><span>LO3 · Phân loại độc tính &amp; khái niệm liều</span><span>LO7 · Xử trí ngộ độc</span><span>~10 phút</span></div>
         </div>
-        <p class="act-intro">Điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong hai đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng; gõ xong bấm “Kiểm tra” — chỗ sai sẽ hiện đáp án đúng kèm nguồn mục để em sửa lại.</p>
+        <p class="act-intro">Hãy điền từ hoặc số còn thiếu vào 8 chỗ trống [1]–[8] trong hai đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng; gõ xong bấm “Kiểm tra” — lần kiểm tra đầu chỉ hiện gợi ý ôn tập, lần kiểm tra thứ hai mới hiện đáp án đúng.</p>
 
         <div class="passage">
           <h3>Đoạn A — Bảng 1.1 và các khái niệm liều</h3>
@@ -372,7 +381,7 @@
           <h2>Nối đúng cặp</h2>
           <div class="lo-tags"><span>LO6 · Cơ quan đích</span><span>LO7 · Thuốc giải độc</span><span>~10 phút</span></div>
         </div>
-        <p class="act-intro">Mỗi phần nối 6 ý ở Cột A với đúng một ý ở Cột B. Cột B có 8 ý nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”: đều là nội dung thật trong bài giảng, nhưng thuộc đối tượng khác.</p>
+        <p class="act-intro">Hãy nối 6 ý ở Cột A với đúng một ý ở Cột B trong mỗi phần. Cột B có 8 ý nhưng chỉ 6 ý được dùng đến — 2 ý còn lại là “bẫy”: đều là nội dung thật trong bài giảng, nhưng thuộc đối tượng khác.</p>
         <div class="howto"><b>Cách nối:</b> chạm vào một thẻ ở Cột A để chọn, rồi chạm vào thẻ ở Cột B muốn ghép. Chạm lại thẻ Cột A đã nối để hủy cặp. Nối đủ 6 cặp rồi bấm “Kiểm tra” — cặp đúng sẽ khóa lại, cặp sai tự tách ra để em nối lại.</div>
 
         <div class="match-part" id="partA">
@@ -387,6 +396,7 @@
             <button class="btn ghost" id="resetA" type="button">Xóa các nối</button>
             <span class="score-line" id="statusA" aria-live="polite"></span>
           </div>
+          <div class="fb" id="fbA" aria-live="polite"></div>
           <div class="explain" id="explainA">
             <h4>Vì sao nối như vậy?</h4>
             <ul>
@@ -413,6 +423,7 @@
             <button class="btn ghost" id="resetB" type="button">Xóa các nối</button>
             <span class="score-line" id="statusB" aria-live="polite"></span>
           </div>
+          <div class="fb" id="fbB" aria-live="polite"></div>
           <div class="explain" id="explainB">
             <h4>Vì sao nối như vậy?</h4>
             <ul>
@@ -435,7 +446,7 @@
           <h2>Ca trực đêm: viết phương án xử trí</h2>
           <div class="lo-tags"><span>LO7 · Xử trí ngộ độc</span><span>~15 phút</span></div>
         </div>
-        <p class="act-intro">Thay vì chọn phương án có sẵn, em tự viết phương án xử trí (3–5 câu cho mỗi tình huống), rồi mở đáp án mẫu để đối chiếu và tự chấm theo tiêu chí. Tình huống đều là giả định, không phải ca bệnh thật.</p>
+        <p class="act-intro">Hãy viết phương án xử trí (3–5 câu cho mỗi tình huống), rồi bấm “Nộp bài” lần 1 để nhận gợi ý ôn tập và danh sách tự kiểm tra; sửa bài rồi nộp lần 2 để mở đáp án mẫu và tự chấm theo tiêu chí. Tình huống đều là giả định, không phải ca bệnh thật.</p>
         <div class="howto"><b>Tiêu chí chấm mỗi tình huống (10 điểm):</b> đúng thuốc giải độc đặc hiệu — 3 điểm; đúng biện pháp loại trừ / hấp phụ theo khung giờ, nêu đúng biện pháp phù hợp và biện pháp không được làm — 4 điểm; đúng căn cứ từ bài giảng (khung giờ, chống chỉ định, nguyên tắc xử trí) và diễn đạt rõ ràng — 3 điểm.</div>
 
         <div class="case" id="case1">
@@ -454,8 +465,9 @@
           <textarea id="essay1" rows="6" placeholder="Viết phương án của em ở đây (3–5 câu)…"></textarea>
           <div class="write-meta"><span id="count1">0 ký tự · ~0 câu</span><span>Mốc thời gian của ca: đã 5 giờ kể từ khi nuốt chất độc.</span></div>
           <div class="controls">
-            <button class="btn" id="reveal1" type="button">Đối chiếu đáp án mẫu</button>
+            <button class="btn" id="reveal1" type="button">Nộp bài lần 1</button>
           </div>
+          <div class="fb" id="fb1" aria-live="polite"></div>
           <div class="model" id="model1">
             <h4>Đáp án mẫu — Tình huống 1</h4>
             <p>Thuốc giải độc đặc hiệu là 2-pyridine aldoxin iodomethylat (2-PAM). Biện pháp loại trừ phù hợp là rửa dạ dày (thường chỉ định trong khoảng 3–8 giờ sau khi ngộ độc) bằng dung dịch KMnO<sub>4</sub> 1% hoặc NaHCO<sub>3</sub> 5%. Không gây nôn vì đã quá 4 giờ, phần lớn chất độc không còn ở dạ dày; than hoạt chỉ hấp phụ chất độc nếu dùng trong 4 giờ sau khi nuốt nên cũng đã quá thời gian. Nguyên tắc: khi dấu hiệu ngộ độc ảnh hưởng đến cơ quan sống, điều trị triệu chứng và nâng cao sức đề kháng được áp dụng trước khi tiến hành biện pháp loại trừ chất độc.</p>
@@ -494,8 +506,9 @@
           <textarea id="essay2" rows="6" placeholder="Viết phương án của em ở đây (3–5 câu)…"></textarea>
           <div class="write-meta"><span id="count2">0 ký tự · ~0 câu</span><span>Mốc thời gian của ca: mới 1 giờ kể từ khi nuốt chất độc.</span></div>
           <div class="controls">
-            <button class="btn" id="reveal2" type="button">Đối chiếu đáp án mẫu</button>
+            <button class="btn" id="reveal2" type="button">Nộp bài lần 1</button>
           </div>
+          <div class="fb" id="fb2" aria-live="polite"></div>
           <div class="model" id="model2">
             <h4>Đáp án mẫu — Tình huống 2</h4>
             <p>Thuốc giải độc đặc hiệu là N-acetylcysteine. Biện pháp phù hợp trong 1 giờ đầu là dùng than hoạt để hấp phụ chất độc trong dạ dày, ruột (than hoạt hấp phụ hầu hết các chất độc nếu dùng trong 4 giờ sau khi nuốt); rửa dạ dày chưa đến khung chỉ định 3–8 giờ. Cần xử trí sớm nhằm giảm tối đa sự hấp thu chất độc vào máu; đồng thời điều trị triệu chứng và bảo vệ cơ quan sống được áp dụng trước khi tiến hành biện pháp loại trừ.</p>
@@ -540,7 +553,7 @@
             </table>
           </div>
           <div class="ltable">
-            <h3>Khung giờ xử trí qua đường tiêu hóa (mục 1.5)</h3>
+            <h3>Khung giờ xử trí qua đường tiêu hóa</h3>
             <table>
               <tr><th>Biện pháp</th><th>Khung giờ / điều kiện</th></tr>
               <tr><td><b>Gây nôn</b></td><td>Chỉ có tác dụng khi xử lý ngay vài phút sau khi ăn/uống; không nên gây nôn khi đã quá <b>4 giờ</b></td></tr>
@@ -560,13 +573,18 @@
       </div>
 
       <footer class="src">
-        Nguồn nội dung: Nguyễn Thị Thu Hạnh (2026), <i>Bài giảng Độc chất học</i>, Chương 1 — Đại cương về độc chất (mục 1.1–1.5); Đề cương chi tiết học phần Độc chất (DK1033), Trường Đại học Y Dược Buôn Ma Thuột. Tình huống ở HĐ6 là giả định phục vụ học tập, không dùng dữ liệu người bệnh thật.
+        Nội dung theo: Nguyễn Thị Thu Hạnh (2026), <i>Bài giảng Độc chất học</i>, Chương 1 — Đại cương về độc chất; Đề cương chi tiết học phần Độc chất (DK1033), Trường Đại học Y Dược Buôn Ma Thuột. Tình huống ở HĐ6 là giả định phục vụ học tập, không dùng dữ liệu người bệnh thật.
       </footer>
     </div>
 
     <script>
       "use strict";
       var $ = function (id) { return document.getElementById(id); };
+
+      /* ---------- attempt-1 hints + reminder (shared by HĐ4–HĐ6) ---------- */
+      var REMINDER_PT = "Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.";
+      function hintBoxHtml(hints) { return '<div class="hint-box"><h4>Gợi ý ôn tập</h4><ul>' + hints.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ul></div>"; }
+      function reminderHtml() { return '<div class="retry-reminder">' + REMINDER_PT + "</div>"; }
 
       /* ================= progress ================= */
       var units = { hd4: false, hd5a: false, hd5b: false, hd6a: false, hd6b: false };
@@ -600,15 +618,26 @@
       function norm(s) {
         return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/\s+/g, " ").trim();
       }
+      var hd4Attempts = 0, hd4Resets = 0;
+      var HD4_HINTS = {
+        1: "Ôn lại Bảng 1.1 — phân loại độc tính theo LD50: khoảng liều của nhóm độc tính cao.",
+        2: "Ôn lại Bảng 1.1 — phân loại độc tính theo LD50: đơn vị tính LD50 đổi từ mg/kg sang g/kg từ nhóm nào.",
+        3: "Ôn lại khái niệm liều thấp nhất có thể gây độc (TDL) và điểm khác với liều gây độc.",
+        4: "Ôn lại khái niệm liều gây độc (TDH) và điểm khác với liều thấp nhất có thể gây độc.",
+        5: "Ôn lại khung giờ gây nôn sau khi nuốt chất độc.",
+        6: "Ôn lại khung giờ rửa dạ dày sau khi ngộ độc.",
+        7: "Ôn lại dung dịch dùng để rửa dạ dày.",
+        8: "Ôn lại khung giờ dùng than hoạt sau khi nuốt chất độc."
+      };
       var HD4 = {
-        1: { accept: ["ii", "2", "nhom ii"], show: "II", why: "Bảng 1.1 (mục 1.2.2.3): 30 mg/kg nằm trong khoảng 1–50 mg/kg — nhóm II, Độc tính cao." },
-        2: { accept: ["g/kg", "gam/kg", "g"], show: "g/kg", why: "Bảng 1.1 (mục 1.2.2.3): nhóm I–III tính bằng mg/kg, từ nhóm IV trở đi tính bằng g/kg." },
-        3: { accept: ["tdl"], show: "TDL", why: "Mục 1.2.3.1: TDL là liều thấp nhất có thể gây độc; gấp đôi liều này cũng không gây chết động vật." },
-        4: { accept: ["tdh"], show: "TDH", why: "Mục 1.2.3.1: TDH là liều gây độc, tạo biến đổi bệnh lý; gấp đôi liều này sẽ gây chết động vật." },
-        5: { accept: ["4 gio", "4", "4h", "4 tieng"], show: "4 giờ", why: "Mục 1.5.1.2: không nên gây nôn khi ngộ độc đã quá 4 giờ." },
-        6: { digits: "38", show: "3–8 giờ", why: "Mục 1.5.1.2: rửa dạ dày thường được chỉ định trong khoảng 3–8 giờ sau khi ngộ độc." },
-        7: { accept: ["1%", "1 %", "1"], show: "1%", why: "Mục 1.5.1.2: dung dịch rửa dạ dày là KMnO₄ 1% hoặc NaHCO₃ 5%." },
-        8: { accept: ["4 gio", "4", "4h", "4 tieng"], show: "4 giờ", why: "Mục 1.5.2.1: than hoạt hấp phụ hầu hết các chất độc nếu được dùng trong 4 giờ sau khi nuốt." }
+        1: { accept: ["ii", "2", "nhom ii"], show: "II", why: "Bảng 1.1: 30 mg/kg nằm trong khoảng 1–50 mg/kg — nhóm II, Độc tính cao." },
+        2: { accept: ["g/kg", "gam/kg", "g"], show: "g/kg", why: "Bảng 1.1: nhóm I–III tính bằng mg/kg, từ nhóm IV trở đi tính bằng g/kg." },
+        3: { accept: ["tdl"], show: "TDL", why: "TDL là liều thấp nhất có thể gây độc; gấp đôi liều này cũng không gây chết động vật." },
+        4: { accept: ["tdh"], show: "TDH", why: "TDH là liều gây độc, tạo biến đổi bệnh lý; gấp đôi liều này sẽ gây chết động vật." },
+        5: { accept: ["4 gio", "4", "4h", "4 tieng"], show: "4 giờ", why: "Không nên gây nôn khi ngộ độc đã quá 4 giờ." },
+        6: { digits: "38", show: "3–8 giờ", why: "Rửa dạ dày thường được chỉ định trong khoảng 3–8 giờ sau khi ngộ độc." },
+        7: { accept: ["1%", "1 %", "1"], show: "1%", why: "Dung dịch rửa dạ dày là KMnO₄ 1% hoặc NaHCO₃ 5%." },
+        8: { accept: ["4 gio", "4", "4h", "4 tieng"], show: "4 giờ", why: "Than hoạt hấp phụ hầu hết các chất độc nếu được dùng trong 4 giờ sau khi nuốt." }
       };
       function hd4Correct(n, raw) {
         var v = norm(raw), cfg = HD4[n];
@@ -617,6 +646,7 @@
         return cfg.accept.indexOf(v) !== -1;
       }
       $("hd4Check").addEventListener("click", function () {
+        hd4Attempts = Math.min(hd4Attempts + 1, 2);
         var right = 0, wrong = [], n, inp;
         for (n = 1; n <= 8; n++) {
           inp = $("b" + n);
@@ -633,8 +663,15 @@
           for (n = 1; n <= 8; n++) $("b" + n).disabled = true;
           $("hd4Check").disabled = true;
           units.hd4 = true;
-        } else {
+        } else if (hd4Attempts === 1) {
           $("hd4Score").innerHTML = "<span class=\"warn\">Đúng " + right + "/8 chỗ trống — sửa các chỗ gạch đỏ rồi kiểm tra lại.</span>";
+          fb.className = "fb show bad";
+          var topics = [];
+          wrong.forEach(function (m) { var h = HD4_HINTS[m]; if (topics.indexOf(h) === -1) topics.push(h); });
+          fb.innerHTML = "<p><b>Các chỗ chưa đúng được gạch đỏ.</b></p>" + hintBoxHtml(topics) + reminderHtml();
+          units.hd4 = false;
+        } else {
+          $("hd4Score").innerHTML = "<span class=\"warn\">Đúng " + right + "/8 chỗ trống — đã xem đáp án mẫu.</span>";
           fb.className = "fb show bad";
           var html = "<b>Các chỗ chưa đúng (đáp án theo bài giảng):</b><ul>";
           wrong.forEach(function (m) {
@@ -642,11 +679,17 @@
           });
           html += "</ul>";
           fb.innerHTML = html;
-          units.hd4 = false;
+          for (n = 1; n <= 8; n++) $("b" + n).disabled = true;
+          $("hd4Check").disabled = true;
+          $("hd4Reset").disabled = true;
+          units.hd4 = true;
         }
         updateProgress();
       });
       $("hd4Reset").addEventListener("click", function () {
+        if (hd4Attempts >= 2) return; // locked after a failed attempt 2 — no fresh cycle
+        if (hd4Attempts >= 1 && hd4Resets >= 1) return;
+        if (hd4Attempts >= 1) { hd4Resets++; $("hd4Reset").disabled = true; }
         for (var n = 1; n <= 8; n++) {
           var inp = $("b" + n);
           inp.value = ""; inp.disabled = false; inp.classList.remove("ok", "bad");
@@ -663,6 +706,7 @@
 
       function buildMatcher(cfg) {
         var pairs = {}, locked = {}, selected = null, done = false;
+        var attempts = 0;
         var leftBtns = [], rightBtns = {};
 
         cfg.left.forEach(function (text, i) {
@@ -732,6 +776,10 @@
         cfg.checkBtn.addEventListener("click", function () {
           if (done) return;
           clearWrong();
+          if (Object.keys(pairs).length === 0) {
+            cfg.statusEl.innerHTML = "Chưa nối cặp nào — hãy nối rồi kiểm tra.";
+            return;
+          }
           var wrongIdx = [];
           Object.keys(pairs).forEach(function (k) {
             var i = parseInt(k, 10);
@@ -752,7 +800,19 @@
               cfg.checkBtn.disabled = true; cfg.resetBtn.disabled = true;
               cfg.onDone();
             } else if (wrongIdx.length) {
-              cfg.statusEl.innerHTML = "Có " + wrongIdx.length + " cặp nối sai đã được tách ra — nối lại rồi kiểm tra tiếp. Đã khóa đúng " + nl + "/6.";
+              attempts = Math.min(attempts + 1, 2);
+              if (attempts === 1) {
+                cfg.fbEl.className = "fb show";
+                cfg.fbEl.innerHTML = hintBoxHtml(cfg.hints) + reminderHtml();
+                cfg.statusEl.innerHTML = "Có " + wrongIdx.length + " cặp nối sai đã được tách ra — nối lại rồi kiểm tra tiếp. Đã khóa đúng " + nl + "/6.";
+              } else {
+                cfg.fbEl.className = "fb"; cfg.fbEl.innerHTML = "";
+                done = true; refresh();
+                cfg.explainEl.classList.add("show");
+                cfg.checkBtn.disabled = true; cfg.resetBtn.disabled = true;
+                cfg.statusEl.innerHTML = "Đã xem đáp án mẫu — đối chiếu các cặp đúng ở phần giải thích bên dưới.";
+                cfg.onDone();
+              }
             } else {
               cfg.statusEl.innerHTML = "Chưa nối đủ 6 cặp. Đã khóa đúng " + nl + "/6.";
             }
@@ -767,6 +827,8 @@
         refresh();
       }
 
+      var HD5_HINTS_A = ["Ôn lại các cơ quan đích của chất độc và triệu chứng tương ứng: hệ thần kinh phó giao cảm, tủy sống, máu, thận, gan và hô hấp."];
+      var HD5_HINTS_B = ["Ôn lại thuốc giải độc đặc hiệu của từng chất độc: paracetamol, kim loại nặng, thuốc bảo vệ thực vật phosphor hữu cơ và cyanid."];
       buildMatcher({
         leftEl: $("colA-left"), rightEl: $("colA-right"),
         left: [
@@ -783,7 +845,7 @@
         },
         order: ["e", "c", "a", "h", "b", "f", "d", "g"],
         answer: { 0: "a", 1: "b", 2: "c", 3: "d", 4: "e", 5: "f" },
-        statusEl: $("statusA"), checkBtn: $("checkA"), resetBtn: $("resetA"), explainEl: $("explainA"),
+        statusEl: $("statusA"), checkBtn: $("checkA"), resetBtn: $("resetA"), explainEl: $("explainA"), fbEl: $("fbA"), hints: HD5_HINTS_A,
         onDone: function () { units.hd5a = true; updateProgress(); }
       });
 
@@ -804,15 +866,39 @@
         },
         order: ["d", "a", "g", "c", "f", "b", "h", "e"],
         answer: { 0: "a", 1: "b", 2: "c", 3: "d", 4: "e", 5: "f" },
-        statusEl: $("statusB"), checkBtn: $("checkB"), resetBtn: $("resetB"), explainEl: $("explainB"),
+        statusEl: $("statusB"), checkBtn: $("checkB"), resetBtn: $("resetB"), explainEl: $("explainB"), fbEl: $("fbB"), hints: HD5_HINTS_B,
         onDone: function () { units.hd5b = true; updateProgress(); }
       });
 
       /* ================= HĐ6 — essay + self-marking ================= */
       var POINTS = [3, 4, 3];
+      var HD6_HINTS = {
+        1: [
+          "Ôn lại thuốc giải độc đặc hiệu của thuốc bảo vệ thực vật phosphor hữu cơ.",
+          "Ôn lại khung giờ gây nôn, rửa dạ dày và than hoạt sau khi nuốt chất độc.",
+          "Ôn lại nguyên tắc xử trí ngộ độc: điều trị triệu chứng và bảo vệ cơ quan sống trước khi loại trừ chất độc."
+        ],
+        2: [
+          "Ôn lại thuốc giải độc đặc hiệu của paracetamol.",
+          "Ôn lại khung giờ dùng than hoạt và rửa dạ dày sau khi nuốt chất độc.",
+          "Ôn lại mục đích của xử trí sớm: giảm tối đa sự hấp thu chất độc vào máu."
+        ]
+      };
+      var HD6_SELFCHECK = {
+        1: [
+          "Đã nêu đúng thuốc giải độc đặc hiệu cho ngộ độc thuốc bảo vệ thực vật phosphor hữu cơ chưa?",
+          "Đã chọn đúng biện pháp loại trừ theo khung giờ (biện pháp nào còn kịp, biện pháp nào đã quá giờ) chưa?",
+          "Đã nêu đúng nguyên tắc xử trí được áp dụng trước chưa?"
+        ],
+        2: [
+          "Đã nêu đúng thuốc giải độc đặc hiệu cho ngộ độc paracetamol chưa?",
+          "Đã chọn đúng biện pháp hấp phụ / loại trừ trong khung giờ 1 giờ đầu chưa?",
+          "Đã giải thích đúng vì sao cần xử trí sớm chưa?"
+        ]
+      };
       var caseState = {
-        1: { revealed: false, crit: [null, null, null] },
-        2: { revealed: false, crit: [null, null, null] }
+        1: { revealed: false, crit: [null, null, null], attempts: 0 },
+        2: { revealed: false, crit: [null, null, null], attempts: 0 }
       };
       function evalCase(n) {
         var st = caseState[n];
@@ -836,12 +922,31 @@
           evalCase(n);
         });
         $("reveal" + n).addEventListener("click", function () {
-          caseState[n].revealed = true;
-          $("model" + n).classList.add("show");
-          $("rubric" + n).classList.add("show");
-          this.disabled = true;
-          this.textContent = "Đã mở đáp án mẫu";
-          evalCase(n);
+          var st = caseState[n];
+          var btn = this;
+          if (st.attempts >= 2) return;
+          if ($("essay" + n).value.trim().length < 40) {
+            var fb0 = $("fb" + n);
+            fb0.className = "fb show";
+            fb0.innerHTML = "<b>Hãy viết phương án xử trí (ít nhất vài câu) rồi mới nộp bài.</b>";
+            return;
+          }
+          st.attempts = Math.min(st.attempts + 1, 2);
+          if (st.attempts === 1) {
+            var fb = $("fb" + n);
+            fb.className = "fb show";
+            fb.innerHTML = hintBoxHtml(HD6_HINTS[n]) + '<div class="selfcheck"><h4>Tự kiểm tra trước khi làm lại</h4><ul>' + HD6_SELFCHECK[n].map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ul></div>" + reminderHtml();
+            btn.textContent = "Nộp bài lần 2 — mở đáp án mẫu";
+          } else {
+            caseState[n].revealed = true;
+            $("model" + n).classList.add("show");
+            $("rubric" + n).classList.add("show");
+            btn.disabled = true;
+            btn.textContent = "Đã mở đáp án mẫu";
+            var fb2 = $("fb" + n);
+            fb2.className = "fb"; fb2.innerHTML = "";
+            evalCase(n);
+          }
         });
       });
       document.querySelectorAll(".crit").forEach(function (critEl) {
